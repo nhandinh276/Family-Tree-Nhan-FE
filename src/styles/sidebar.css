@@ -1,0 +1,53 @@
+/* ===== Sidebar ===== */
+.sidebar {
+    background: #1e1e2f;
+    color: #fff;
+    padding: 20px;
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 2px solid #2e2e3f;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 20px;
+    color: #ffcc00;
+    margin-bottom: 8px;
+}
+
+.sidebar input {
+    background: #2e2e3f;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #fff;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.sidebar input:focus {
+    border: 1px solid #4a90e2;
+    box-shadow: 0 0 5px #4a90e2;
+}
+
+.sidebar button {
+    margin-top: 10px;
+    padding: 10px 0;
+    background: linear-gradient(135deg, #4a90e2, #357ABD);
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sidebar button:hover {
+    background: linear-gradient(135deg, #5aa4ff, #3e7bd9);
+    transform: scale(1.02);
+}

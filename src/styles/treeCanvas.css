@@ -1,0 +1,108 @@
+/* ===== Tree Canvas ===== */
+.tree-canvas {
+    flex: 1;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at center, #1a1a2e, #0f0f1a);
+    cursor: default;
+    overflow: visible;
+    /* Cho phép di chuyển node ra ngoài */
+}
+
+/* Node có thể kéo thả */
+.draggable-node {
+    position: absolute;
+    cursor: grab;
+    transition: transform 0.1s ease;
+    z-index: 2;
+}
+
+.draggable-node:active {
+    cursor: grabbing;
+    transform: scale(1.05);
+}
+
+/* Khi chưa có dữ liệu */
+.no-data {
+    color: #aaa;
+    text-align: center;
+    margin-top: 40px;
+    font-size: 18px;
+    font-style: italic;
+}
+
+/* === Vẽ đường nối giữa các node === */
+.connection-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Cho phép click vào đường nối và hiển thị nút xóa */
+.connection-lines svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: all;
+    /* Cho phép click vào line */
+    z-index: 1;
+}
+
+.connection-lines line {
+    stroke: #00ffff;
+    stroke-width: 2;
+    cursor: pointer;
+    transition: stroke 0.2s ease;
+}
+
+.connection-lines line:hover {
+    stroke: #ffcc00;
+}
+
+/* === Node được chọn === */
+.selected-node {
+    outline: 2px dashed #00ffff;
+    border-radius: 50%;
+}
+
+/* === Node đang ở chế độ nối === */
+.linking-mode {
+    animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+    from {
+        outline-color: #00ffff;
+    }
+
+    to {
+        outline-color: transparent;
+    }
+}
+
+/* === Nút xóa đường nối === */
+.delete-line-btn {
+    background: #ff4d4d;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    color: white;
+    cursor: pointer;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 5px #000;
+}
+
+.delete-line-btn:hover {
+    background: #ff1a1a;
+}
